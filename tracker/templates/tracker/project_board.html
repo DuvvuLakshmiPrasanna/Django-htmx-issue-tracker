@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load tracker_extras %}
+{% block title %}{{ project.name }} &middot; Issue Tracker{% endblock %}
+{% block content %}
+  <h1>{{ project.name }}</h1>
+  <p>{{ project.description }}</p>
+
+  <div class="board">
+    {% for value, label in statuses %}
+      <section class="board-column" data-status="{{ value }}">
+        <h2>{{ label }}</h2>
+        {% with column_issues=grouped_issues|get_item:value %}
+          {% if column_issues %}
+            {% for issue in column_issues %}
+              {% include "tracker/partials/_issue_card.html" %}
+            {% endfor %}
+          {% else %}
+            <p class="empty-column">No issues.</p>
+          {% endif %}
+        {% endwith %}
+      </section>
+    {% endfor %}
+  </div>
+
+  <div class="card create-issue-card">
+    <h2>New issue</h2>
+    <form method="post" action="{% url 'tracker:issue_create' project.id %}">
+      {% csrf_token %}
+      {{ form.title }}
+      {% if form.title.errors %}<ul class="errorlist">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      {{ form.description }}
+      {{ form.status }}
+      <button type="submit">Create issue</button>
+    </form>
+  </div>
+{% endblock %}

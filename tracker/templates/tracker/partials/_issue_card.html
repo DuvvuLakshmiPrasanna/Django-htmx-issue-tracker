@@ -1,0 +1,19 @@
+{% load tracker_extras %}
+<div class="issue-card" id="issue-{{ issue.id }}">
+  <h3><a href="{% url 'tracker:issue_detail' issue.id %}">{{ issue.title }}</a></h3>
+  <div class="issue-meta">#{{ issue.id }} &middot; updated {{ issue.updated_at|date:"M d, H:i" }}</div>
+  <div class="status-actions">
+    {% for value, label in issue|other_statuses %}
+      <form class="inline-form"
+            method="post"
+            action="{% url 'tracker:update_issue_status' issue.id %}"
+            hx-post="{% url 'tracker:update_issue_status' issue.id %}"
+            hx-target="#issue-{{ issue.id }}"
+            hx-swap="outerHTML">
+        {% csrf_token %}
+        <input type="hidden" name="status" value="{{ value }}">
+        <button type="submit" class="secondary">Move to {{ label }}</button>
+      </form>
+    {% endfor %}
+  </div>
+</div>

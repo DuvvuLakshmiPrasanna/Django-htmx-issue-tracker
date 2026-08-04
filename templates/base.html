@@ -1,0 +1,30 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Issue Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <!-- HTMX: progressive enhancement layer. The app is fully usable if this
+       script fails to load or JavaScript is disabled -- see Step 2/Step 3
+       of the assignment for the rationale. -->
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'tracker:project_list' %}">Issue Tracker</a>
+    <nav><a href="{% url 'tracker:project_list' %}">Projects</a></nav>
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    Progressively Enhanced Issue Tracker &mdash; built with Django + HTMX
+  </footer>
+</body>
+</html>

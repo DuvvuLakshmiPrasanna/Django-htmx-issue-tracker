@@ -1,0 +1,13 @@
+<form id="comment-form"
+      method="post"
+      action="{% url 'tracker:comment_add' issue.id %}"
+      hx-post="{% url 'tracker:comment_add' issue.id %}"
+      hx-target="#comments-list"
+      hx-swap="beforeend">
+  {% csrf_token %}
+  {{ comment_form.content }}
+  {% if comment_form.content.errors %}
+    <ul class="errorlist">{% for e in comment_form.content.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+  <button type="submit">Add comment</button>
+</form>

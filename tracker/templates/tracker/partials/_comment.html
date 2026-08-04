@@ -1,0 +1,4 @@
+<li class="comment" id="comment-{{ comment.id }}">
+  <div class="comment-meta">{{ comment.created_at|date:"M d, Y H:i" }}</div>
+  <div class="comment-body">{{ comment.content|linebreaksbr }}</div>
+</li>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} &middot; Issue Tracker{% endblock %}
+{% block content %}
+  <p><a href="{% url 'tracker:project_board' issue.project.id %}">&larr; Back to {{ issue.project.name }}</a></p>
+  <h1>{{ issue.title }}</h1>
+  <p class="issue-meta">Status: <strong>{{ issue.status }}</strong> &middot; created {{ issue.created_at|date:"M d, Y H:i" }}</p>
+  <div class="card">
+    <p>{{ issue.description|linebreaksbr|default:"No description provided." }}</p>
+  </div>
+
+  <h2>Comments</h2>
+  {% if not comments %}
+    <p class="empty-column" id="no-comments-msg">No comments yet.</p>
+  {% endif %}
+  <ul class="comment-list" id="comments-list">
+    {% for comment in comments %}
+      {% include "tracker/partials/_comment.html" %}
+    {% endfor %}
+  </ul>
+
+  <div class="card">
+    <h3>Add a comment</h3>
+    {% include "tracker/partials/_comment_form.html" %}
+  </div>
+{% endblock %}
